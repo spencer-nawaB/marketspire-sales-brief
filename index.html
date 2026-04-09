@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketSpire — Sales Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b0f;
+    --surface: #0f1318;
+    --surface2: #161b24;
+    --border: #1e2535;
+    --border2: #252d40;
+    --gold: #c9a84c;
+    --gold-dim: rgba(201,168,76,0.12);
+    --teal: #3ecfb2;
+    --teal-dim: rgba(62,207,178,0.1);
+    --red: #e06b6b;
+    --red-dim: rgba(224,107,107,0.1);
+    --green: #5ebb78;
+    --text: #e2e6f0;
+    --muted: #6b7491;
+    --subtle: #2e3549;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  .sidenav { position: fixed; left: 0; top: 0; bottom: 0; width: 58px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 22px 0; gap: 5px; z-index: 100; }
+  .sidenav .lm { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 20px; color: var(--gold); margin-bottom: 18px; }
+  .nav-dot { width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10px; font-family: 'DM Mono', monospace; cursor: pointer; transition: all .2s; border: 1px solid transparent; text-decoration: none; }
+  .nav-dot:hover { color: var(--gold); border-color: var(--gold-dim); background: var(--gold-dim); }
+
+  .main { margin-left: 58px; }
+
+  /* HERO */
+  .hero { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 72px 88px; border-bottom: 1px solid var(--border); background: radial-gradient(ellipse 60% 60% at 70% 40%, rgba(201,168,76,0.05) 0%, transparent 70%); }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4.2vw, 60px); font-weight: 900; line-height: 1.07; letter-spacing: -1.5px; max-width: 780px; margin-bottom: 28px; }
+  h1 em { font-style: italic; color: var(--gold); }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.5vw, 36px); font-weight: 700; line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 12px; }
+  h2 em { font-style: italic; color: var(--gold); }
+  h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+
+  .hero-stats { display: flex; gap: 48px; flex-wrap: wrap; }
+  .stat-item { display: flex; flex-direction: column; gap: 3px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--text); line-height: 1; }
+  .stat-num em { color: var(--gold); font-style: normal; }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  section { padding: 68px 88px; border-bottom: 1px solid var(--border); }
+  .sec-eye { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .sec-eye::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+  .sec-eye .n { color: var(--subtle); }
+  p.intro { font-size: 14px; color: var(--muted); max-width: 680px; margin-bottom: 36px; line-height: 1.8; }
+
+  /* COMMISSION RULES */
+  .comm-rule { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 40px; }
+  .cr { padding: 24px 32px; }
+  .cr:first-child { background: var(--gold-dim); border-right: 1px solid var(--border); }
+  .cr:last-child { background: var(--teal-dim); }
+  .cr-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .cr:first-child .cr-lbl { color: var(--gold); }
+  .cr:last-child .cr-lbl { color: var(--teal); }
+  .cr-pct { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .cr:first-child .cr-pct { color: var(--gold); }
+  .cr:last-child .cr-pct { color: var(--teal); }
+  .cr-desc { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+  /* PRODUCT CARDS */
+  .pc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 20px; }
+  .pc-hd { padding: 28px 38px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-flex; background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.25); border-radius: 4px; padding: 2px 9px; margin-bottom: 8px; font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 1px; color: var(--gold); }
+  .badge.t { background: var(--teal-dim); border-color: rgba(62,207,178,0.25); color: var(--teal); }
+  .badge.r { background: var(--red-dim); border-color: rgba(224,107,107,0.25); color: var(--red); }
+  .pl { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 4px; padding: 4px 10px; transition: all .2s; white-space: nowrap; flex-shrink: 0; }
+  .pl:hover { color: var(--gold); border-color: var(--gold); }
+  .pc-bd { display: grid; grid-template-columns: 1fr 1fr; }
+  .pc-col { padding: 22px 38px; }
+  .pc-col + .pc-col { border-left: 1px solid var(--border); }
+  .cl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; }
+  ul.fl { list-style: none; }
+  ul.fl li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
+  ul.fl li:last-child { border-bottom: none; }
+  ul.fl li::before { content: '→'; color: var(--gold); font-family: 'DM Mono', monospace; font-size: 10px; margin-top: 4px; flex-shrink: 0; }
+  ul.fl.t li::before { color: var(--teal); }
+  ul.fl.r li::before { color: var(--red); }
+  .pc-ft { padding: 16px 38px; background: var(--surface2); display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; border-top: 1px solid var(--border); }
+  .pf { display: flex; flex-direction: column; gap: 3px; }
+  .pf-l { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .pf-v { font-size: 13px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); }
+  .pf-v.g { color: var(--gold); }
+  .pf-v.t { color: var(--teal); }
+  .pf-v.gr { color: var(--green); }
+  .pf-v.r { color: var(--red); }
+
+  /* CS STRIP */
+  .cs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--border); gap: 1px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cs-i { background: var(--surface2); padding: 16px 24px; }
+  .cs-n { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .cs-n.t { color: var(--teal); }
+  .cs-d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .cs-b { font-size: 10px; color: var(--subtle); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  /* SERVICES */
+  .sg { margin-bottom: 36px; }
+  .sg-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sc { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 20px 24px; }
+  .sc.star { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.025); }
+  .sc-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 6px; }
+  .sc-tag.g { color: var(--gold); }
+  .sc-tag.r { color: var(--red); }
+  .sc-price { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 6px 0 3px; }
+  .sc-price small { font-size: 11px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .sc-comm { font-size: 11px; color: var(--teal); margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .sc-note { font-size: 12px; color: var(--muted); margin-top: 7px; line-height: 1.65; }
+
+  /* TABLE */
+  .tw { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: var(--surface2); }
+  thead th { text-align: left; padding: 12px 16px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 12px 16px; }
+  .tn { font-weight: 500; color: var(--text); }
+  .tm { font-family: 'DM Mono', monospace; color: var(--muted); font-size: 12px; }
+  .tp { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--teal); font-weight: 500; }
+  .te { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--gold); }
+  .chip { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 9px; font-family: 'DM Mono', monospace; }
+  .chip.tech { background: var(--gold-dim); color: var(--gold); }
+  .chip.svc { background: var(--teal-dim); color: var(--teal); }
+  tr.hl { background: rgba(201,168,76,0.04); }
+  tr.divd td { padding: 1px; background: var(--border); }
+  tr.sub td { background: var(--surface2); font-family: 'DM Mono', monospace; font-weight: 700; font-size: 12px; color: var(--teal); }
+  tr.grand td { background: rgba(201,168,76,0.06); font-family: 'DM Mono', monospace; font-weight: 700; color: var(--gold); }
+  tr.section-head td { padding: 7px 16px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; background: var(--surface2); }
+
+  /* EXAMPLE CLIENT */
+  .timeline { margin-top: 28px; }
+  .phase {
+    display: grid; grid-template-columns: 120px 1fr; gap: 0;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 10px;
+  }
+  .phase-left {
+    background: var(--surface2); padding: 18px 20px;
+    border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center;
+  }
+  .phase-mo { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+  .phase-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+  .phase-tag.entry { color: var(--teal); }
+  .phase-tag.expand { color: var(--gold); }
+  .phase-tag.full { color: var(--green); }
+  .phase-right { background: var(--surface); padding: 18px 24px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+  .phase-items { display: flex; flex-direction: column; gap: 6px; }
+  .phase-item { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: baseline; }
+  .phase-item strong { color: var(--text); font-weight: 500; min-width: 220px; }
+  .phase-item .price { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+  .phase-comm { text-align: right; }
+  .phase-comm-mo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--gold); line-height: 1; white-space: nowrap; }
+  .phase-comm-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+  .phase-comm-note { font-size: 10px; color: var(--subtle); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  /* SUMMARY TABLE for example client */
+  .client-summary {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 24px;
+    display: grid; grid-template-columns: repeat(4, 1fr); background: var(--border); gap: 1px;
+  }
+  .cs-sum { background: var(--surface); padding: 20px 24px; }
+  .cs-sum-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .cs-sum-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .cs-sum-val.t { color: var(--teal); }
+  .cs-sum-val.gr { color: var(--green); }
+  .cs-sum-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* $500K PATH */
+  .gb { margin: 16px 0 28px; }
+  .g-row { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .g-lbl { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); width: 38px; text-align: right; flex-shrink: 0; }
+  .g-track { flex: 1; height: 26px; background: var(--surface2); border-radius: 5px; overflow: hidden; }
+  .g-fill { height: 100%; border-radius: 5px; display: flex; align-items: center; padding-left: 12px; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .g-fill.y1 { background: linear-gradient(90deg,rgba(62,207,178,.45),rgba(62,207,178,.15)); color: var(--teal); width: 27.2%; }
+  .g-fill.y2 { background: linear-gradient(90deg,rgba(201,168,76,.45),rgba(201,168,76,.15)); color: var(--gold); width: 56.9%; }
+  .g-fill.y3 { background: linear-gradient(90deg,rgba(94,187,120,.5),rgba(94,187,120,.2)); color: var(--green); width: 99.8%; }
+
+  .rm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .rm { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; position: relative; overflow: hidden; }
+  .rm::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .rm.y1::before { background: linear-gradient(90deg, var(--teal), transparent); }
+  .rm.y2::before { background: linear-gradient(90deg, var(--gold), transparent); }
+  .rm.y3::before { background: linear-gradient(90deg, var(--green), var(--gold) 60%, transparent); }
+  .rm-yr { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 7px; }
+  .rm-tot { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .rm.y1 .rm-tot { color: var(--teal); }
+  .rm.y2 .rm-tot { color: var(--gold); }
+  .rm.y3 .rm-tot { color: var(--green); }
+  .rm-mo { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+  .rm-l { font-size: 12px; color: var(--muted); line-height: 2; }
+  .rm-l strong { color: var(--text); }
+  .rm-l em { color: var(--gold); font-style: normal; }
+
+  /* NOTE BOX */
+  .note { border-left: 2px solid var(--border2); padding: 14px 20px; margin: 20px 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .note strong { color: var(--text); }
+
+  /* ICP */
+  .icp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .icp { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 20px 24px; }
+  .icp-mkt { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .icp-sub { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .icp-pitch { background: var(--surface2); border-left: 2px solid var(--gold); padding: 9px 12px; border-radius: 0 4px 4px 0; margin-top: 10px; font-size: 12px; font-style: italic; color: var(--text); line-height: 1.6; }
+
+  /* UPSELL */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 24px; }
+  .fs { padding: 22px; border-right: 1px solid var(--border); background: var(--surface); position: relative; }
+  .fs:last-child { border-right: none; }
+  .fn { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; color: var(--border2); line-height: 1; position: absolute; top: 8px; right: 12px; }
+  .ft { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; color: var(--teal); }
+  .ft.g { color: var(--gold); }
+  .ft.gr { color: var(--green); }
+  .fti { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .fb { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .fv { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; margin-top: 10px; color: var(--gold); }
+  .fv.t { color: var(--teal); }
+  .fv.gr { color: var(--green); }
+
+  footer { padding: 30px 88px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer .brand { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); }
+  footer .fine { font-size: 11px; color: var(--subtle); text-align: right; line-height: 1.7; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  .hero h1 { animation: fadeUp .6s ease both; }
+  .hero-stats { animation: fadeUp .6s .2s ease both; }
+
+  @media(max-width:860px){
+    .sidenav{display:none;} .main{margin-left:0;}
+    section,.hero{padding:44px 28px;}
+    .pc-bd{grid-template-columns:1fr;} .pc-col+.pc-col{border-left:none;border-top:1px solid var(--border);}
+    .pc-ft{grid-template-columns:1fr 1fr;}
+    .cs{grid-template-columns:1fr 1fr;}
+    .comm-rule{grid-template-columns:1fr;} .cr:first-child{border-right:none;border-bottom:1px solid var(--border);}
+    .rm-grid,.icp-grid{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:1fr;}
+    .flow{grid-template-columns:1fr 1fr;} .fs{border-right:none;border-bottom:1px solid var(--border);}
+    .client-summary{grid-template-columns:1fr 1fr;}
+    .phase{grid-template-columns:1fr;} .phase-left{border-right:none;border-bottom:1px solid var(--border);}
+    .phase-right{grid-template-columns:1fr;}
+    footer{flex-direction:column;gap:16px;} footer .fine{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidenav">
+  <span class="lm">M</span>
+  <a class="nav-dot" href="#hero">01</a>
+  <a class="nav-dot" href="#platforms">02</a>
+  <a class="nav-dot" href="#services">03</a>
+  <a class="nav-dot" href="#commission">04</a>
+  <a class="nav-dot" href="#example">05</a>
+  <a class="nav-dot" href="#path500">06</a>
+  <a class="nav-dot" href="#icp">07</a>
+</nav>
+
+<div class="main">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="eyebrow">MarketSpire.ai &nbsp;·&nbsp; Sales Partner Brief 2026</div>
+  <h1>Three platforms. A full-service agency.<br><em>Uncapped recurring income.</em></h1>
+  <div class="hero-stats" style="margin-top:8px;">
+    <div class="stat-item"><div class="stat-num"><em>$</em>503K</div><div class="stat-label">Year 3 run rate</div></div>
+    <div class="stat-item"><div class="stat-num">25<em>%</em></div><div class="stat-label">Tech GM · forever</div></div>
+    <div class="stat-item"><div class="stat-num">15<em>%</em></div><div class="stat-label">Service rev · yr 1 per client</div></div>
+    <div class="stat-item"><div class="stat-num">$<em>96K</em></div><div class="stat-label">One client · 3-year value</div></div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="sec-eye"><span class="n">02</span> Platforms</div>
+  <h2>What you're selling</h2>
+  <p class="intro">Three software products. Each solves a distinct, measurable problem. Tech commissions are 25% of gross margin and run for the life of the client.</p>
+
+  <!-- BLUEPRINT -->
+  <div class="pc">
+    <div class="pc-hd">
+      <div>
+        <div class="badge">AI Media Optimization</div>
+        <h3>Blueprint.tech</h3>
+        <p style="font-size:13px;color:var(--muted);max-width:520px;margin-top:5px;">Unifies 50+ ad platforms into one view. AI delivers daily budget recommendations. Proven 30–40% ROAS improvement within 90 days. Built by a founder who managed $1B+/yr in Fortune 500 ad spend.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0;">
+        <a class="pl" href="https://blueprint.tech" target="_blank">blueprint.tech ↗</a>
+        <a class="pl" href="https://blueprint.tech/demo" target="_blank">Request demo ↗</a>
+        <a class="pl" href="https://blueprint.tech/pricing" target="_blank">Pricing ↗</a>
+        <a class="pl" href="https://blueprint.tech/ecomm" target="_blank">eCommerce use cases ↗</a>
+        <a class="pl" href="https://blueprint.tech/media-buyers" target="_blank">Media buyers ↗</a>
+        <a class="pl" href="https://blueprint.tech/resources" target="_blank">Resources &amp; webinars ↗</a>
+        <a class="pl" href="https://go.blueprint.tech/ebook/post-attribution-playbook" target="_blank">Post-attribution playbook ↗</a>
+      </div>
+    </div>
+    <div class="pc-bd">
+      <div class="pc-col">
+        <div class="cl">Product</div>
+        <ul class="fl">
+          <li>Cross-platform data unification: Meta, Google, TikTok, Shopify, 50+ more</li>
+          <li>Daily AI-generated budget recommendations — no analyst required</li>
+          <li>Post-attribution optimizer captures revenue impact standard tools miss</li>
+          <li>95% accuracy forecasting funnel ripple effects</li>
+          <li>Real-time alerts on broken tracking, wasted spend, stalled audiences</li>
+        </ul>
+      </div>
+      <div class="pc-col">
+        <div class="cl">Why they buy</div>
+        <ul class="fl">
+          <li>Any company spending $500K+/yr in ads has no single source of truth</li>
+          <li>30–40% ROAS lift makes the platform fee irrelevant within month one</li>
+          <li>Replaces 3–4 disconnected reporting tools</li>
+          <li>Agencies use it to keep clients — waste reduction = retention</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pc-ft">
+      <div class="pf"><div class="pf-l">Price</div><div class="pf-v">$2K–$10K/mo</div></div>
+      <div class="pf"><div class="pf-l">Gross Margin</div><div class="pf-v g">90%</div></div>
+      <div class="pf"><div class="pf-l">Your cut (25% GM)</div><div class="pf-v gr">$450–$2,250/mo</div></div>
+      <div class="pf"><div class="pf-l">Duration</div><div class="pf-v" style="font-size:11px;">Recurring forever</div></div>
+    </div>
+  </div>
+
+  <!-- BLINGS -->
+  <div class="pc">
+    <div class="pc-hd">
+      <div>
+        <div class="badge t">Personalized Video at Scale</div>
+        <h3>Blings.io</h3>
+        <p style="font-size:13px;color:var(--muted);max-width:520px;margin-top:5px;">Connects to any CRM and generates a unique interactive video for every individual contact — from one template. MP5 format is 100× smaller than MP4. No video team required. CRM integration in 5 minutes.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0;">
+        <a class="pl" href="https://www.blings.io" target="_blank">blings.io ↗</a>
+        <a class="pl" href="https://app.blings.io/sign-up/" target="_blank">Start free ↗</a>
+        <a class="pl" href="https://www.blings.io/pricing/" target="_blank">Pricing ↗</a>
+        <a class="pl" href="https://www.blings.io/case-studies/" target="_blank">All case studies ↗</a>
+        <a class="pl" href="https://canary-protocol-ef2.notion.site/13dda8e5177a441d970d7030b376aff7?v=cc5e264d33b9449eadb7bf63162d1bb1" target="_blank">Demo examples ↗</a>
+        <a class="pl" href="https://www.blings.io/mp5-technology/" target="_blank">MP5 technology ↗</a>
+        <a class="pl" href="https://www.blings.io/platform/" target="_blank">Platform overview ↗</a>
+      </div>
+    </div>
+    <div class="cs">
+      <div class="cs-i"><div class="cs-n">4.2×</div><div class="cs-d">Sales lift · loyalty campaign</div><div class="cs-b"><a href="https://www.blings.io/case-studies/" target="_blank" style="color:var(--subtle);text-decoration:none;">McDonald's ↗</a></div></div>
+      <div class="cs-i"><div class="cs-n">93%</div><div class="cs-d">Video completion · 8.3× ROI</div><div class="cs-b"><a href="https://www.blings.io/case-studies/" target="_blank" style="color:var(--subtle);text-decoration:none;">McDonald's ↗</a></div></div>
+      <div class="cs-i"><div class="cs-n t">$500K+</div><div class="cs-d">Incremental revenue · fan campaign</div><div class="cs-b"><a href="https://www.blings.io/case-studies/" target="_blank" style="color:var(--subtle);text-decoration:none;">Detroit Pistons + MarketSpire ↗</a></div></div>
+      <div class="cs-i"><div class="cs-n">5×</div><div class="cs-d">First-time deposits · onboarding</div><div class="cs-b"><a href="https://www.blings.io/case-studies/" target="_blank" style="color:var(--subtle);text-decoration:none;">Gaming / Casino ↗</a></div></div>
+    </div>
+    <div class="pc-bd">
+      <div class="pc-col">
+        <div class="cl">Product</div>
+        <ul class="fl t">
+          <li>One template generates unique personalized video for every CRM contact</li>
+          <li>In-video CTAs, forms, countdowns, shoppable elements</li>
+          <li>Integrates with Salesforce, HubSpot, custom APIs — no IT, no PII exposure</li>
+          <li>Real-time A/B testing and AI optimization dashboard</li>
+        </ul>
+      </div>
+      <div class="pc-col">
+        <div class="cl">Why they buy</div>
+        <ul class="fl t">
+          <li>Videos get 1,200% more engagement than text and images combined</li>
+          <li>CRM list already exists — Blings activates it without a production budget</li>
+          <li>Cleveland Cavaliers: 3× CTR on fan emails in one campaign</li>
+          <li>WPP World Cup: 46% CTR vs. ~2% industry average</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pc-ft">
+      <div class="pf"><div class="pf-l">Annual License</div><div class="pf-v">$12K/year</div></div>
+      <div class="pf"><div class="pf-l">Gross Margin</div><div class="pf-v t">$12K (full value)</div></div>
+      <div class="pf"><div class="pf-l">Your cut (25% GM)</div><div class="pf-v gr">$3,000/yr · $250/mo</div></div>
+      <div class="pf"><div class="pf-l">Best verticals</div><div class="pf-v" style="font-size:10px;">Sports · Casino · Hotels · Loyalty</div></div>
+    </div>
+  </div>
+
+  <!-- HALO-GEN -->
+  <div class="pc">
+    <div class="pc-hd">
+      <div>
+        <div class="badge r">AI Search Visibility</div>
+        <h3>Halo-gen.ai</h3>
+        <p style="font-size:13px;color:var(--muted);max-width:520px;margin-top:5px;">Monitors brand citation frequency across ChatGPT, Perplexity, and Google AI Overviews. Identifies why competitors get cited and you don't. ChatGPT drives ~78% of AI referral traffic. Most brands appear in none of it.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0;">
+        <a class="pl" href="https://halo-gen.ai" target="_blank">halo-gen.ai ↗</a>
+      </div>
+    </div>
+    <div class="pc-bd">
+      <div class="pc-col">
+        <div class="cl">Product</div>
+        <ul class="fl r">
+          <li>Tracks brand citation share-of-voice vs. competitors across all major AI engines</li>
+          <li>Identifies content gaps blocking AI models from citing your brand</li>
+          <li>Flags underperforming pages with specific AEO fix recommendations</li>
+          <li>Monthly reporting on AI search presence and competitive movement</li>
+        </ul>
+      </div>
+      <div class="pc-col">
+        <div class="cl">Why they buy</div>
+        <ul class="fl r">
+          <li>AI Overviews appear in 65%+ of Google searches — organic clicks are down</li>
+          <li>First brand cited in an AI answer owns the category in that engine</li>
+          <li>No competing tool provides visibility into AI search behavior</li>
+          <li>Any SEO investment made in the last 5 years now needs this layer on top</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pc-ft">
+      <div class="pf"><div class="pf-l">Price</div><div class="pf-v">$500/mo</div></div>
+      <div class="pf"><div class="pf-l">Gross Margin</div><div class="pf-v r">90%</div></div>
+      <div class="pf"><div class="pf-l">Your cut (25% GM)</div><div class="pf-v gr">$112.50/mo</div></div>
+      <div class="pf"><div class="pf-l">Duration</div><div class="pf-v" style="font-size:11px;">Recurring forever</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-eye"><span class="n">03</span> Services</div>
+  <h2>Agency services wrapped around each platform</h2>
+  <p class="intro">Service commissions are 15% of revenue for the first 12 months of each client engagement. After month 12, tech platform commissions continue indefinitely — services don't.</p>
+
+  <div class="sg">
+    <div class="sg-label"><span style="color:var(--red);">●</span> Halo-gen.ai Support</div>
+    <div class="svc-grid">
+      <div class="sc">
+        <div class="sc-tag r">Entry offer</div>
+        <h3 style="font-size:14px;">AI Readiness Audit</h3>
+        <p class="sc-note">Maps current AI visibility, citation gaps, and competitive position. Fast close. Feeds directly into the implementation sale.</p>
+        <div class="sc-price">$5,000 <small>flat</small></div>
+        <div class="sc-comm">→ $750 commission (one-time)</div>
+      </div>
+      <div class="sc">
+        <div class="sc-tag r">Ongoing</div>
+        <h3 style="font-size:14px;">Halo-gen Implementation</h3>
+        <p class="sc-note">AEO content architecture, schema setup, citation-gap content, monthly optimization. Builds what AI models want to cite.</p>
+        <div class="sc-price">$4,500 <small>/ month</small></div>
+        <div class="sc-comm">→ $675/mo · yr 1 only (15% of revenue)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg">
+    <div class="sg-label"><span style="color:var(--gold);">●</span> Blueprint.tech Support</div>
+    <div class="svc-grid">
+      <div class="sc">
+        <div class="sc-tag g">Foundation</div>
+        <h3 style="font-size:14px;">Data Layer Cleanup</h3>
+        <p class="sc-note">Pixel audits, event reconciliation, CAPI setup, UTM hygiene. Blueprint's AI performs to its ceiling only with clean signal input.</p>
+        <div class="sc-price">$5K–$10K <small>/ month</small></div>
+        <div class="sc-comm">→ $750–$1,500/mo · yr 1 only</div>
+      </div>
+      <div class="sc">
+        <div class="sc-tag g">Strategy</div>
+        <h3 style="font-size:14px;">Digital Media Strategy</h3>
+        <p class="sc-note">Channel mix, audience architecture, test-and-learn frameworks. Translates Blueprint's recommendations into an executable plan.</p>
+        <div class="sc-price">$5K–$10K <small>/ month</small></div>
+        <div class="sc-comm">→ $750–$1,500/mo · yr 1 only</div>
+      </div>
+      <div class="sc">
+        <div class="sc-tag g">Creative</div>
+        <h3 style="font-size:14px;">Creative Production</h3>
+        <p class="sc-note">Ad creative built to Blueprint's winning placement and audience recommendations. Follows the data output, not intuition.</p>
+        <div class="sc-price">$5K–$10K <small>/ month</small></div>
+        <div class="sc-comm">→ $750–$1,500/mo · yr 1 only</div>
+      </div>
+      <div class="sc">
+        <div class="sc-tag g">Execution</div>
+        <h3 style="font-size:14px;">Managed Media Buying</h3>
+        <p class="sc-note">Full paid social, search, and programmatic execution with Blueprint's AI copilot directing budget decisions in real time.</p>
+        <div class="sc-price">$5K–$10K <small>/ month</small></div>
+        <div class="sc-comm">→ $750–$1,500/mo · yr 1 only</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg">
+    <div class="sg-label"><span style="color:var(--teal);">●</span> Full-Stack Audits + eCommerce Agency</div>
+    <div class="svc-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="sc">
+        <div class="sc-tag">Audit</div>
+        <h3 style="font-size:14px;">Full Martech Stack Audit</h3>
+        <p class="sc-note">Identifies redundant tools, data conflicts, and wasted spend across the client's full tech stack. Clients routinely find $50K–$200K in recoverable waste.</p>
+        <div class="sc-price">$5,000 <small>flat</small></div>
+        <div class="sc-comm">→ $750 commission (one-time)</div>
+      </div>
+      <div class="sc">
+        <div class="sc-tag">Audit</div>
+        <h3 style="font-size:14px;">PDP &amp; Attribution Audit</h3>
+        <p class="sc-note">Product detail page optimization plus platform-agnostic attribution modeling. Reconciles what Meta, Google, and actual revenue data are each claiming.</p>
+        <div class="sc-price">$5,000 <small>flat</small></div>
+        <div class="sc-comm">→ $750 commission (one-time)</div>
+      </div>
+      <div class="sc star" style="grid-column: span 2;">
+        <div class="sc-tag g">Full-Service Agency · Highest-Value Engagement</div>
+        <h3 style="font-size:14px;">Full-Service eCommerce Growth Agency</h3>
+        <p class="sc-note">Strategy, creative, media buying, SEO/AEO, email/SMS, PDP optimization, and Blings video — all under one engagement, powered by Blueprint and Halo-gen. Highest service commission; largest single account value.</p>
+        <div class="sc-price">$20,000 <small>/ month</small></div>
+        <div class="sc-comm">→ $3,000/mo · yr 1 only — $36,000 from a single 12-month engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSION SCHEDULE -->
+<section id="commission">
+  <div class="sec-eye"><span class="n">04</span> Commission Schedule</div>
+  <h2>Two rules. Full table.</h2>
+
+  <div class="comm-rule">
+    <div class="cr">
+      <div class="cr-lbl">Tech Platforms</div>
+      <div class="cr-pct">25%</div>
+      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;">of Gross Margin — recurring forever</div>
+      <div class="cr-desc">Blueprint and Halo-gen: 90% GM. Blings: full $12K annual license is the GM base. Commissions do not expire.</div>
+    </div>
+    <div class="cr">
+      <div class="cr-lbl">Managed Services</div>
+      <div class="cr-pct">15%</div>
+      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;">of Revenue — year 1 of each client only</div>
+      <div class="cr-desc">15% of the full invoice price. No GM deduction. Applies for the first 12 months of each service engagement, then stops. Tech commissions on the same client continue.</div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Product / Service</th><th>Type</th><th>Price</th><th>Commission Basis</th><th>Rate</th><th>Your Earnings</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr class="section-head"><td colspan="7" style="color:var(--gold);">Tech Platforms — 25% of Gross Margin</td></tr>
+        <tr><td class="tn">Blueprint.tech — entry</td><td><span class="chip tech">Tech</span></td><td class="tm">$2,000/mo</td><td class="tm">$1,800 GM</td><td class="tp">25% GM</td><td class="te">$450/mo</td><td class="tm">Forever</td></tr>
+        <tr><td class="tn">Blueprint.tech — mid</td><td><span class="chip tech">Tech</span></td><td class="tm">$5,000/mo</td><td class="tm">$4,500 GM</td><td class="tp">25% GM</td><td class="te">$1,125/mo</td><td class="tm">Forever</td></tr>
+        <tr><td class="tn">Blueprint.tech — top</td><td><span class="chip tech">Tech</span></td><td class="tm">$10,000/mo</td><td class="tm">$9,000 GM</td><td class="tp">25% GM</td><td class="te">$2,250/mo</td><td class="tm">Forever</td></tr>
+        <tr><td class="tn">Blings.io license</td><td><span class="chip tech">Tech</span></td><td class="tm">$12,000/yr</td><td class="tm">$12,000 GM</td><td class="tp">25% GM</td><td class="te">$250/mo</td><td class="tm">Forever</td></tr>
+        <tr><td class="tn">Halo-gen.ai license</td><td><span class="chip tech">Tech</span></td><td class="tm">$500/mo</td><td class="tm">$450 GM</td><td class="tp">25% GM</td><td class="te">$112.50/mo</td><td class="tm">Forever</td></tr>
+        <tr class="divd"><td colspan="7"></td></tr>
+        <tr class="section-head"><td colspan="7" style="color:var(--teal);">Managed Services — 15% of Revenue · Year 1 Per Client Only</td></tr>
+        <tr><td class="tn">Any $5K Audit</td><td><span class="chip svc">Service</span></td><td class="tm">$5,000</td><td class="tm">$5,000 rev</td><td class="tp">15% rev</td><td class="te">$750</td><td class="tm">One-time</td></tr>
+        <tr><td class="tn">Halo-gen Implementation</td><td><span class="chip svc">Service</span></td><td class="tm">$4,500/mo</td><td class="tm">$4,500 rev</td><td class="tp">15% rev</td><td class="te">$675/mo</td><td class="tm">Mo 1–12</td></tr>
+        <tr><td class="tn">Blueprint Support (entry)</td><td><span class="chip svc">Service</span></td><td class="tm">$5,000/mo</td><td class="tm">$5,000 rev</td><td class="tp">15% rev</td><td class="te">$750/mo</td><td class="tm">Mo 1–12</td></tr>
+        <tr><td class="tn">Blueprint Support (top)</td><td><span class="chip svc">Service</span></td><td class="tm">$10,000/mo</td><td class="tm">$10,000 rev</td><td class="tp">15% rev</td><td class="te">$1,500/mo</td><td class="tm">Mo 1–12</td></tr>
+        <tr class="hl"><td class="tn" style="font-weight:600;">Full-Service eComm Agency</td><td><span class="chip svc">Service</span></td><td class="tm">$20,000/mo</td><td class="tm">$20,000 rev</td><td class="tp">15% rev</td><td class="te" style="font-size:14px;">$3,000/mo</td><td class="tm">Mo 1–12</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXAMPLE CLIENT -->
+<section id="example">
+  <div class="sec-eye"><span class="n">05</span> Example Client</div>
+  <h2>One client. <em>$96K over 3 years.</em></h2>
+  <p class="intro">A mid-market eCommerce brand, $3M annual ad spend. Starts with an audit, adds platforms, layers in services, expands to full agency in month 9. Here's exactly what you earn.</p>
+
+  <div class="timeline">
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 1</div>
+        <div class="phase-tag entry">Entry</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Martech Audit</strong><span class="price">$5,000 flat · service commission</span></div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$750</div>
+          <div class="phase-comm-label">one-time</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 2</div>
+        <div class="phase-tag expand">Platforms</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Blueprint.tech @ $5,000/mo</strong><span class="price">$4,500 GM × 25% = $1,125/mo · forever</span></div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$1,125</div>
+          <div class="phase-comm-label">per month</div>
+          <div class="phase-comm-note">tech · forever</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 3</div>
+        <div class="phase-tag expand">Platform + Services</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Halo-gen.ai license @ $500/mo</strong><span class="price">$450 GM × 25% = $112.50/mo · forever</span></div>
+          <div class="phase-item"><strong>Halo-gen Implementation @ $4,500/mo</strong><span class="price">$4,500 rev × 15% = $675/mo · months 3–14</span></div>
+          <div class="phase-item"><strong>Blueprint Data Strategy @ $7,500/mo</strong><span class="price">$7,500 rev × 15% = $1,125/mo · months 3–14</span></div>
+          <div class="phase-item" style="border-top:1px solid var(--border);padding-top:6px;margin-top:4px;"><strong>Running total (tech + services)</strong></div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$3,038</div>
+          <div class="phase-comm-label">per month</div>
+          <div class="phase-comm-note">mo 3–5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 6</div>
+        <div class="phase-tag expand">+Blings</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Blings.io annual license</strong><span class="price">$12,000 GM × 25% = $3,000/yr ($250/mo) · forever</span></div>
+          <div class="phase-item" style="border-top:1px solid var(--border);padding-top:6px;margin-top:4px;"><strong>Running total</strong></div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$3,288</div>
+          <div class="phase-comm-label">per month</div>
+          <div class="phase-comm-note">mo 6–8</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 9</div>
+        <div class="phase-tag full">Full Agency</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Full-Service eComm Agency @ $20,000/mo</strong><span class="price">$20,000 rev × 15% = $3,000/mo · months 9–20</span></div>
+          <div class="phase-item"><strong>Services still running (impl + strategy)</strong><span class="price">$1,800/mo · expires month 14</span></div>
+          <div class="phase-item"><strong>Tech base (Blueprint + Halo-gen + Blings)</strong><span class="price">$1,488/mo · forever</span></div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$6,288</div>
+          <div class="phase-comm-label">per month</div>
+          <div class="phase-comm-note">mo 9–14</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 15</div>
+        <div class="phase-tag full">Services expire</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Full-Service eComm Agency</strong><span class="price">$3,000/mo · runs through month 20</span></div>
+          <div class="phase-item"><strong>Tech base</strong><span class="price">$1,488/mo · forever</span></div>
+          <div class="phase-item" style="color:var(--subtle);font-size:12px;">Implementation and strategy commissions expired month 14</div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$4,488</div>
+          <div class="phase-comm-label">per month</div>
+          <div class="phase-comm-note">mo 15–20</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-mo">Month 21+</div>
+        <div class="phase-tag" style="color:var(--green);">Steady State</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-items">
+          <div class="phase-item"><strong>Blueprint.tech @ $5,000/mo</strong><span class="price">$1,125/mo · forever</span></div>
+          <div class="phase-item"><strong>Halo-gen.ai @ $500/mo</strong><span class="price">$112.50/mo · forever</span></div>
+          <div class="phase-item"><strong>Blings.io annual license</strong><span class="price">$250/mo · forever</span></div>
+          <div class="phase-item" style="color:var(--subtle);font-size:12px;">All service commissions expired. Tech runs indefinitely.</div>
+        </div>
+        <div class="phase-comm">
+          <div class="phase-comm-mo">$1,488</div>
+          <div class="phase-comm-label">per month</div>
+          <div class="phase-comm-note">forever</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="client-summary">
+    <div class="cs-sum">
+      <div class="cs-sum-lbl">Year 1 Total</div>
+      <div class="cs-sum-val">$34,913</div>
+      <div class="cs-sum-sub">Audit + ramp + services + agency</div>
+    </div>
+    <div class="cs-sum">
+      <div class="cs-sum-lbl">Year 2 Total</div>
+      <div class="cs-sum-val t">$42,888</div>
+      <div class="cs-sum-sub">Agency tail + tech base</div>
+    </div>
+    <div class="cs-sum">
+      <div class="cs-sum-lbl">Year 3+ Annual</div>
+      <div class="cs-sum-val gr">$17,850</div>
+      <div class="cs-sum-sub">Tech only · recurring forever</div>
+    </div>
+    <div class="cs-sum">
+      <div class="cs-sum-lbl">3-Year Value</div>
+      <div class="cs-sum-val" style="color:var(--gold);">$95,651</div>
+      <div class="cs-sum-sub">One client · then $1,488/mo in perpetuity</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>The structure in plain terms:</strong> Services pay well upfront and drive year 1 income. By month 21 every client becomes a clean, low-maintenance tech annuity at $1,488/mo minimum. Build 17 of those and the tech base alone covers $303K/yr before you open a new deal.
+  </div>
+</section>
+
+<!-- $500K PATH -->
+<section id="path500">
+  <div class="sec-eye"><span class="n">06</span> Path to $500K</div>
+  <h2>The math to get there.</h2>
+  <p class="intro">Tech commissions compound permanently. Service commissions require new client acquisition each year — but you only need 10–12 new service engagements annually by year 3 to sustain that income layer.</p>
+
+  <div class="gb">
+    <div class="g-row"><div class="g-lbl">Yr 1</div><div class="g-track"><div class="g-fill y1">$137K</div></div></div>
+    <div class="g-row"><div class="g-lbl">Yr 2</div><div class="g-track"><div class="g-fill y2">$286K</div></div></div>
+    <div class="g-row"><div class="g-lbl">Yr 3</div><div class="g-track"><div class="g-fill y3">$503K</div></div></div>
+  </div>
+
+  <div class="rm-grid">
+    <div class="rm y1">
+      <div class="rm-yr">Year 1 · Close and stack</div>
+      <div class="rm-tot">$137K</div>
+      <div class="rm-mo">≈ $11,400/mo run rate at month 12</div>
+      <div class="rm-l">
+        <strong>7 Blueprint</strong> @ $4K avg → <em>$900/mo each</em><br>
+        <strong>6 Blings</strong> → <em>$250/mo each</em><br>
+        <strong>7 Halo-gen</strong> → <em>$112/mo each</em><br>
+        <strong>10 Audits</strong> → <em>$750 each</em><br>
+        <strong>2 Halo-gen impl.</strong> → <em>$675/mo (yr 1)</em><br>
+        <strong>1 Blueprint support</strong> @ $6K → <em>$900/mo (yr 1)</em>
+      </div>
+    </div>
+    <div class="rm y2">
+      <div class="rm-yr">Year 2 · Layer services</div>
+      <div class="rm-tot">$286K</div>
+      <div class="rm-mo">≈ $23,850/mo run rate at month 24</div>
+      <div class="rm-l">
+        <strong>12 Blueprint</strong> @ $5K avg → <em>$1,125/mo each</em><br>
+        <strong>10 Blings</strong> → <em>$250/mo each</em><br>
+        <strong>11 Halo-gen</strong> → <em>$112/mo each</em><br>
+        <strong>4 new Halo-gen impl.</strong> → <em>$675/mo (yr 1)</em><br>
+        <strong>3 new Blueprint support</strong> @ $7.5K → <em>$1,125/mo (yr 1)</em><br>
+        <strong>1 new full eComm agency</strong> → <em>$3,000/mo (yr 1)</em>
+      </div>
+    </div>
+    <div class="rm y3">
+      <div class="rm-yr">Year 3 · Tech base + new service clients</div>
+      <div class="rm-tot">$503K</div>
+      <div class="rm-mo">≈ $41,900/mo run rate at month 36</div>
+      <div class="rm-l">
+        <strong>17 Blueprint</strong> @ $5.5K avg → <em>$1,238/mo each</em><br>
+        <strong>14 Blings</strong> → <em>$250/mo each</em><br>
+        <strong>15 Halo-gen</strong> → <em>$112/mo each</em><br>
+        <strong>5 new Halo-gen impl.</strong> → <em>$675/mo (yr 1)</em><br>
+        <strong>4 new Blueprint support</strong> @ $8K → <em>$1,200/mo (yr 1)</em><br>
+        <strong>2 new full eComm agency</strong> → <em>$3,000/mo (yr 1)</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Stream</th><th>Clients</th><th>Price</th><th>Rate</th><th>Monthly Comm.</th><th>Annual Comm.</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr class="section-head"><td colspan="7" style="color:var(--gold);">Tech · Year 3 Permanent Book</td></tr>
+        <tr><td class="tn">Blueprint.tech</td><td class="tm">17</td><td class="tm">$5,500 avg</td><td class="tp">25% of $4,950 GM</td><td class="te">$21,038</td><td class="te">$252,450</td><td class="tm">Forever</td></tr>
+        <tr><td class="tn">Blings.io</td><td class="tm">14</td><td class="tm">$12K GM/yr</td><td class="tp">25% of GM</td><td class="te">$3,500</td><td class="te">$42,000</td><td class="tm">Forever</td></tr>
+        <tr><td class="tn">Halo-gen.ai</td><td class="tm">15</td><td class="tm">$500/mo</td><td class="tp">25% of $450 GM</td><td class="te">$1,688</td><td class="te">$20,250</td><td class="tm">Forever</td></tr>
+        <tr class="sub"><td colspan="4" style="font-size:9px;letter-spacing:1px;text-transform:uppercase;">Tech Subtotal</td><td>$26,226</td><td>$314,700</td><td class="tm" style="color:var(--green);">Permanent base</td></tr>
+        <tr class="divd"><td colspan="7"></td></tr>
+        <tr class="section-head"><td colspan="7" style="color:var(--teal);">Services · Year 3 New Client Cohort (yr 1 window)</td></tr>
+        <tr><td class="tn">Halo-gen Implementation</td><td class="tm">5 new</td><td class="tm">$4,500/mo</td><td class="tp">15% rev</td><td class="te">$3,375</td><td class="te">$40,500</td><td class="tm">Yr 1 only</td></tr>
+        <tr><td class="tn">Blueprint Support</td><td class="tm">4 new</td><td class="tm">$8,000 avg</td><td class="tp">15% rev</td><td class="te">$4,800</td><td class="te">$57,600</td><td class="tm">Yr 1 only</td></tr>
+        <tr><td class="tn">Full-Service eComm Agency</td><td class="tm">2 new</td><td class="tm">$20,000/mo</td><td class="tp">15% rev</td><td class="te">$6,000</td><td class="te">$72,000</td><td class="tm">Yr 1 only</td></tr>
+        <tr><td class="tn">Audits (ongoing pipeline)</td><td class="tm">~2/mo</td><td class="tm">$5,000 each</td><td class="tp">15% rev</td><td class="te">$1,500</td><td class="te">$18,000</td><td class="tm">One-time</td></tr>
+        <tr class="sub"><td colspan="4" style="font-size:9px;letter-spacing:1px;text-transform:uppercase;">Services Subtotal</td><td>$15,675</td><td>$188,100</td><td class="tm" style="color:var(--muted);">Requires new clients</td></tr>
+        <tr class="divd"><td colspan="7"></td></tr>
+        <tr class="grand"><td colspan="4" style="font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:15px 16px;">Year 3 Total</td><td style="font-size:16px;padding:15px 16px;">$41,901/mo</td><td style="font-size:18px;padding:15px 16px;">$502,800/yr</td><td class="tm" style="padding:15px 16px;color:var(--muted);">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Key distinction:</strong> The $314K tech base is permanent — it builds every year and never resets. The $188K services layer requires closing ~13 new service engagements in year 3. Lose service income and the floor is still $314K. Build it and the ceiling is $500K+.
+  </div>
+</section>
+
+<!-- ICP -->
+<section id="icp">
+  <div class="sec-eye"><span class="n">07</span> Markets &amp; ICP</div>
+  <h2>Who you're selling to</h2>
+  <p class="intro">Three distinct buyer personas. Significant overlap between them — companies with ad spend, CRM lists, and organic traffic investment are prospects for all three platforms simultaneously.</p>
+  <div class="icp-grid">
+    <div class="icp">
+      <div class="icp-mkt">$12B+</div>
+      <div class="icp-sub">Addressable market · AI ad optimization</div>
+      <h3 style="font-size:14px;margin-bottom:7px;">Blueprint.tech</h3>
+      <p style="font-size:12px;color:var(--muted);">CMOs, VP Marketing, and media directors at companies spending $500K–$50M/yr in paid ads. eCommerce, retail, SaaS, multi-location. Agencies managing $5M+ consolidated client spend.</p>
+      <div class="icp-pitch">"You're spending $3M in ads. Blueprint finds you 30% more ROAS in 90 days. That's $900K. The platform is a rounding error."</div>
+    </div>
+    <div class="icp">
+      <div class="icp-mkt">$4.6B+</div>
+      <div class="icp-sub">Addressable market · personalized video</div>
+      <h3 style="font-size:14px;margin-bottom:7px;">Blings.io</h3>
+      <p style="font-size:12px;color:var(--muted);">Sports franchises, casinos, hotels, loyalty program managers, D2C brands with CRM lists over 25K. VP Marketing, CRM Director, Director of Fan Engagement.</p>
+      <div class="icp-pitch">"McDonald's runs 10 Blings use cases and got 4× sales lift. Detroit Pistons made $500K from one campaign. You have the CRM. We activate it."</div>
+    </div>
+    <div class="icp">
+      <div class="icp-mkt">$2.1B+</div>
+      <div class="icp-sub">Emerging market · AEO &amp; AI search</div>
+      <h3 style="font-size:14px;margin-bottom:7px;">Halo-gen.ai</h3>
+      <p style="font-size:12px;color:var(--muted);">Any brand that has invested in SEO and is watching traffic decline. CMOs and digital directors at mid-market and enterprise companies. SaaS, finance, healthcare, eCommerce.</p>
+      <div class="icp-pitch">"Your site isn't showing up in ChatGPT. Your competitor's is. The $5K audit shows exactly why and how to fix it."</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><div class="brand">MarketSpire.ai</div><div style="font-size:11px;color:var(--muted);margin-top:3px;">AI Implementation · SEO &amp; AEO · eCommerce Growth</div></div>
+  <div class="fine">Internal · Sales partner recruitment · 2026<br>Commission rates confirmed in offer letter</div>
+</footer>
+
+</div>
+</body>
+</html>
